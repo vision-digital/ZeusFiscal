@@ -58,6 +58,97 @@ namespace NFe.Utils.Testes
                 TipoAmbiente.Producao, ModeloDocumento.NFe, TipoEmissao.teNormal);
             Assert.Equal("https://nfe.fazenda.sp.gov.br/ws/nfeautorizacao4.asmx", url);
         }
+
+        [Theory(DisplayName = "NFCe -> GO -> Conciliação Financeira (ECONF) -> WS de eventos próprio da UF")]
+        [InlineData(ServicoNFe.RecepcaoEventoConciliacaoFinanceiraNFe, TipoAmbiente.Producao, "https://nfe.sefaz.go.gov.br/nfe/services/NFeRecepcaoEvento4?wsdl")]
+        [InlineData(ServicoNFe.RecepcaoEventoCancConciliacaoFinanceiraNFe, TipoAmbiente.Producao, "https://nfe.sefaz.go.gov.br/nfe/services/NFeRecepcaoEvento4?wsdl")]
+        [InlineData(ServicoNFe.RecepcaoEventoConciliacaoFinanceiraNFe, TipoAmbiente.Homologacao, "https://homolog.sefaz.go.gov.br/nfe/services/NFeRecepcaoEvento4?wsdl")]
+        [InlineData(ServicoNFe.RecepcaoEventoCancConciliacaoFinanceiraNFe, TipoAmbiente.Homologacao, "https://homolog.sefaz.go.gov.br/nfe/services/NFeRecepcaoEvento4?wsdl")]
+        public void DeveUrlGoEstarCorretaParaConciliacaoFinanceiraNFCe(ServicoNFe servico, TipoAmbiente tipoAmbiente, string urlEsperada)
+        {
+            var url = Enderecador.ObterUrlServico(servico, VersaoServico.Versao100, Estado.GO,
+                tipoAmbiente, ModeloDocumento.NFCe, TipoEmissao.teNormal);
+            Assert.Equal(urlEsperada, url);
+        }
+
+        [Fact]
+        public void DeveConciliacaoFinanceiraNFeDeGoContinuarNaSvrs()
+        {
+            var url = Enderecador.ObterUrlServico(ServicoNFe.RecepcaoEventoConciliacaoFinanceiraNFe, VersaoServico.Versao100, Estado.GO,
+                TipoAmbiente.Producao, ModeloDocumento.NFe, TipoEmissao.teNormal);
+            Assert.Equal("https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx", url);
+        }
+
+        [Theory(DisplayName = "NFe -> Perecimento Transporte (112130) -> SVRS via ConfiguracaoServico")]
+        [InlineData(Estado.SP, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.CE, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.RS, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.BA, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.MG, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.GO, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.AM, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.MA, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.PR, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.PE, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.SVRS, TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.SP, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.CE, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.RS, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.BA, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.MG, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.GO, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.AM, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.MA, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.PR, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.PE, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(Estado.SVRS, TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        public void DevePerecimentoTransporte112130ResolverParaSvrsViaConfiguracaoServico(Estado uf, TipoAmbiente tipoAmbiente, string urlEsperada)
+        {
+            var cfgServico = new ConfiguracaoServico
+            {
+                DefineVersaoServicosAutomaticamente = true,
+                ModeloDocumento = ModeloDocumento.NFe,
+                tpEmis = TipoEmissao.teNormal,
+                VersaoLayout = VersaoServico.Versao400,
+                cUF = uf,
+                tpAmb = tipoAmbiente
+            };
+
+            var url = Enderecador.ObterUrlServico(ServicoNFe.RecepcaoEventoPerecimentoTransporteNFe, cfgServico);
+
+            Assert.Equal(urlEsperada, url);
+            Assert.DoesNotContain("fazenda.gov.br", url, StringComparison.OrdinalIgnoreCase);
+        }
+
+        [Theory(DisplayName = "NFe -> Perecimento Transporte (112130) -> Único registro SVRS para todas as UFs")]
+        [InlineData(TipoAmbiente.Producao, "https://nfe.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        [InlineData(TipoAmbiente.Homologacao, "https://nfe-homologacao.svrs.rs.gov.br/ws/recepcaoevento/recepcaoevento4.asmx")]
+        public void DevePerecimentoTransporte112130TerRegistroUnicoSvrsParaTodosOsEstados(TipoAmbiente tipoAmbiente, string urlEsperada)
+        {
+            foreach (Estado uf in Enum.GetValues(typeof(Estado)))
+            {
+                var lista = Enderecador.ObterEnderecoServicosMaisRecentes(
+                    VersaoServico.Versao400, uf, tipoAmbiente, ModeloDocumento.NFe, TipoEmissao.teNormal);
+
+                var registros = lista.Where(n => n.ServicoNFe == ServicoNFe.RecepcaoEventoPerecimentoTransporteNFe).ToList();
+                var registro = Assert.Single(registros);
+                Assert.Equal(urlEsperada, registro.Url);
+            }
+        }
+
+        [Theory(DisplayName = "NFCe -> Perecimento Transporte (112130) -> Serviço indisponível")]
+        [InlineData(TipoAmbiente.Producao)]
+        [InlineData(TipoAmbiente.Homologacao)]
+        public void DevePerecimentoTransporte112130SerIndisponivelParaNFCe(TipoAmbiente tipoAmbiente)
+        {
+            Assert.Throws<Exception>(() => Enderecador.ObterUrlServico(
+                ServicoNFe.RecepcaoEventoPerecimentoTransporteNFe,
+                VersaoServico.Versao100,
+                Estado.SP,
+                tipoAmbiente,
+                ModeloDocumento.NFCe,
+                TipoEmissao.teNormal));
+        }
     }
 
     public class EstadosData : TheoryData<Estado, TipoAmbiente, ServicoNFe>
